@@ -1,0 +1,197 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.logTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.logItem {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 1rem;
+
+  @include respond-above($bp-md) {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+.markerColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.markerNode {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-xs;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-emerald);
+  color: var(--accent-lime);
+  flex-shrink: 0;
+}
+
+.markerLine {
+  width: 2px;
+  flex: 1;
+  margin-top: 0.4rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(85, 201, 107, 0.45),
+    rgba(40, 51, 43, 0.2)
+  );
+}
+
+.logItem:last-child .markerLine {
+  background: transparent;
+}
+
+.logCard {
+  padding: 1.35rem;
+  @include pixel-panel(var(--border-subtle), var(--bg-card));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--border-bright);
+  }
+}
+
+.logMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.advancementBadge {
+  @include pixel-label;
+  font-size: 0.6rem;
+  color: var(--accent-lime);
+}
+
+.duration {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.roleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.roleTitle {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.orgName {
+  font-size: 0.94rem;
+  color: var(--accent-emerald);
+  font-weight: 500;
+}
+
+.impactPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.35rem 0.7rem;
+  background: rgba(85, 201, 107, 0.1);
+  border: 1px solid rgba(85, 201, 107, 0.3);
+  border-radius: $radius-xs;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.respList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.achievementsBlock {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+}
+
+.shieldIcon {
+  color: var(--accent-lime);
+}
+
+.achGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+
+  @include respond-above($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.achCard {
+  padding: 1.15rem;
+  @include pixel-panel(var(--border-subtle), var(--bg-surface));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.achTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.achBadge {
+  @include pixel-label;
+  font-size: 0.58rem;
+  color: var(--accent-cyan);
+}
+
+.achPeriod {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.achTitle {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.achDetail {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}

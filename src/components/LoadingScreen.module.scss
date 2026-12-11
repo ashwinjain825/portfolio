@@ -1,0 +1,171 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-loader;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: #070908;
+  transition:
+    opacity 0.5s $ease-out-expo,
+    transform 0.55s $ease-out-expo;
+}
+
+.exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.gridBackdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(85, 201, 107, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 201, 107, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, #000 10%, transparent 75%);
+}
+
+.centerCard {
+  position: relative;
+  width: min(100%, 24rem);
+  padding: 1.5rem;
+  background: rgba(17, 22, 19, 0.94);
+  border: 1px solid var(--border-bright);
+  border-radius: $radius-md;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  @include voxel-corners(var(--accent-emerald), 8px);
+}
+
+.headerRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.worldTag {
+  @include pixel-label;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.terrainAssembly {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 26px);
+  grid-template-rows: repeat(5, 26px);
+  gap: 4px;
+  padding: 0.6rem;
+  background: rgba(9, 11, 10, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: $radius-sm;
+}
+
+.voxel {
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.8);
+  transition:
+    opacity 0.3s $ease-out-expo,
+    transform 0.3s $ease-out-expo;
+}
+
+.voxelVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.emptyCell {
+  background: transparent;
+}
+
+.grassCell {
+  background: linear-gradient(180deg, #55c96b 0%, #55c96b 34%, #5b3e28 35%, #462f1d 100%);
+  border: 1px solid rgba(163, 230, 53, 0.35);
+}
+
+.stoneCell {
+  background: #2b322e;
+  border: 1px solid #3c4640;
+}
+
+.oreCell {
+  background: radial-gradient(circle at 40% 40%, #38bdf8 0%, #2b322e 65%);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.creeperPeek {
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+}
+
+.statusBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stageMsg {
+  @include pixel-label;
+  font-size: 0.75rem;
+  color: var(--accent-emerald);
+  text-align: center;
+  min-height: 1.1em;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  padding: 1px;
+  background: var(--bg-void);
+  border: 1px solid var(--border-bright);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #55c96b, #a3e635);
+  transition: width 0.25s $ease-out-expo;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pctText {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.skipBtn {
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}

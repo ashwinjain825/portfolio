@@ -1,0 +1,257 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-navbar;
+  background-color: rgba(9, 11, 10, 0.45);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.scrolled {
+  background-color: rgba(9, 11, 10, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--border-subtle);
+}
+
+.xpTrack {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: rgba(40, 51, 43, 0.65);
+  overflow: hidden;
+}
+
+.xpFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #55c96b 0%, #a3e635 65%, #38bdf8 100%);
+  transform-origin: left center;
+  transition: transform 0.1s linear;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+}
+
+.brandBlock {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-xs;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-card);
+  transition: transform 0.25s $ease-out-expo, border-color 0.2s ease;
+
+  .brand:hover & {
+    transform: translateY(-2px);
+    border-color: var(--accent-emerald);
+  }
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brandName {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.brandCoords {
+  @include pixel-label;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.desktopNav {
+  display: none;
+
+  @include respond-above($bp-lg) {
+    display: block;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: $radius-sm;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  &.active {
+    color: var(--accent-emerald);
+    background-color: rgba(85, 201, 107, 0.1);
+    border-color: rgba(85, 201, 107, 0.32);
+  }
+}
+
+.navIndex {
+  @include pixel-label;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+
+  .active & {
+    color: var(--accent-lime);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.oreBadge {
+  @include pixel-label;
+  display: none;
+  padding: 0.3rem 0.55rem;
+  border-radius: $radius-xs;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--accent-cyan);
+  font-size: 0.64rem;
+
+  @include respond-above($bp-sm) {
+    display: inline-flex;
+  }
+}
+
+.soundBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.35rem 0.65rem;
+  border-radius: $radius-sm;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--border-bright);
+    color: var(--text-primary);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: rgba(85, 201, 107, 0.45);
+    color: var(--accent-emerald);
+    background: rgba(85, 201, 107, 0.08);
+  }
+}
+
+.soundLabel {
+  @include pixel-label;
+  font-size: 0.62rem;
+  display: none;
+
+  @include respond-above($bp-sm) {
+    display: inline;
+  }
+}
+
+.menuBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+
+  @include respond-above($bp-lg) {
+    display: none;
+  }
+}
+
+.mobileDrawer {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(11, 15, 13, 0.97);
+  backdrop-filter: blur(12px);
+  padding: 0.75rem 1rem 1.25rem;
+
+  @include respond-above($bp-lg) {
+    display: none;
+  }
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border-radius: $radius-sm;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  font-weight: 500;
+
+  &.active {
+    color: var(--accent-emerald);
+    background: rgba(85, 201, 107, 0.1);
+    border-color: rgba(85, 201, 107, 0.3);
+  }
+}

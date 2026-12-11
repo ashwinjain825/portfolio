@@ -1,0 +1,269 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.diamondOreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: $radius-xs;
+  color: var(--accent-cyan);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--accent-cyan);
+    transform: translateY(-2px);
+  }
+
+  &.found {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--accent-cyan);
+  }
+}
+
+.oreLabel {
+  @include pixel-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.62rem;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.eduCard {
+  padding: 1.4rem;
+  @include pixel-panel(var(--border-subtle), var(--bg-card));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--border-bright);
+  }
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.levelBadge {
+  @include pixel-label;
+  font-size: 0.62rem;
+  color: var(--accent-violet);
+  padding: 0.22rem 0.5rem;
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: $radius-xs;
+}
+
+.duration {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.cardMain {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+
+  @include respond-above($bp-md) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
+  }
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.institution {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.capIcon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--accent-emerald);
+}
+
+.degree {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--accent-lime);
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.perfBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: $radius-sm;
+}
+
+.perfLabel {
+  @include pixel-label;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+}
+
+.perfValue {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.xpMeter {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.xpMeterFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-emerald), var(--accent-violet));
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.libraryGrid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+
+  @include respond-above($bp-lg) {
+    grid-template-columns: 1.45fr 1fr;
+  }
+}
+
+.courseworkPanel,
+.learningPanel {
+  padding: 1.35rem;
+  @include pixel-panel(var(--border-subtle), var(--bg-surface));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+}
+
+.panelIcon {
+  color: var(--accent-violet);
+}
+
+.courseGrid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: 1fr;
+
+  @include respond-above($bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.courseCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: $radius-xs;
+}
+
+.courseCode {
+  @include pixel-label;
+  font-size: 0.58rem;
+  color: var(--accent-violet);
+}
+
+.courseTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.courseDomain {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.learningDesc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.topicList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+}
+
+.topicChip {
+  padding: 0.34rem 0.65rem;
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: $radius-xs;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}

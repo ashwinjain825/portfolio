@@ -1,0 +1,54 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.manifestoBox {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  @include pixel-panel(var(--border-subtle), rgba(17, 22, 19, 0.72));
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.kicker {
+  @include pixel-label;
+  font-size: 0.64rem;
+  color: var(--accent-emerald);
+}
+
+.text {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.3rem, 1rem + 1.45vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  max-width: 44ch;
+}
+
+.word {
+  color: rgba(161, 170, 163, 0.28);
+  transition: color 0.35s ease;
+}
+
+.lit {
+  color: var(--text-primary);
+}
+
+.accent {
+  color: var(--accent-lime);
+}
+
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+
+  span {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    color: var(--accent-emerald);
+  }
+}
