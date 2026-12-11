@@ -1,0 +1,94 @@
+@use "../styles/tokens" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-bg;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-void);
+}
+
+.chunkGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(163, 230, 53, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(85, 201, 107, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 201, 107, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 65%,
+    transparent 100%
+  );
+}
+
+.ambientGlowTop {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: min(72rem, 110vw);
+  height: 36rem;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(85, 201, 107, 0.11) 0%,
+    rgba(56, 189, 248, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.ambientGlowBottom {
+  position: absolute;
+  bottom: -18%;
+  left: 50%;
+  width: min(64rem, 105vw);
+  height: 32rem;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(167, 139, 250, 0.1) 0%,
+    transparent 70%
+  );
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 1px;
+  opacity: 0.35;
+
+  &.emerald {
+    background: var(--accent-emerald);
+  }
+  &.lime {
+    background: var(--accent-lime);
+  }
+  &.cyan {
+    background: var(--accent-cyan);
+  }
+  &.violet {
+    background: var(--accent-violet);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: floatPixel 7.5s ease-in-out var(--p-delay, 0s) infinite alternate;
+  }
+}
+
+@keyframes floatPixel {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.22;
+  }
+  to {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0.65;
+  }
+}

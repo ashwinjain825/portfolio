@@ -1,0 +1,21 @@
+// Design Tokens — Ashwin Jain Portfolio (Minecraft Overworld -> End Portal Dark System)
+
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+$radius-xs: 2px;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+
+$z-bg: 0;
+$z-content: 10;
+$z-hud: 40;
+$z-navbar: 50;
+$z-toast: 70;
+$z-loader: 100;
