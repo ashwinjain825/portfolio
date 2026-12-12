@@ -7,6 +7,7 @@ import AdvancementToast from "./AdvancementToast";
 import ContactSection from "./ContactSection";
 import EducationSection from "./EducationSection";
 import ExperienceSection from "./ExperienceSection";
+import FirebaseAnalytics from "./FirebaseAnalytics";
 import Footer from "./Footer";
 import HomeSection from "./HomeSection";
 import LoadingScreen from "./LoadingScreen";
@@ -41,6 +42,7 @@ function PortfolioShell() {
 export default function PortfolioApp() {
   return (
     <WorldProvider>
+      <FirebaseAnalytics />
       <PortfolioShell />
     </WorldProvider>
   );

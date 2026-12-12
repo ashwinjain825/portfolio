@@ -34,7 +34,7 @@ const silkscreen = Silkscreen({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://ashwinjain825.web.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://ashwin-jain.web.app"
   ),
   title: "Ashwin Jain — AI & Data Science Developer Portfolio",
   description:
