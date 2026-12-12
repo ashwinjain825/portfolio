@@ -122,33 +122,61 @@ export default function ContactSection() {
     setSubmitting(true);
     setSubmitState({ type: "idle" });
 
+    const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL;
     const formspreeEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
 
-    if (!formspreeEndpoint) {
+    if (!webhookUrl && !formspreeEndpoint) {
       setSubmitting(false);
       setSubmitState({
         type: "unconfigured",
         text:
-          "This site runs as a static Firebase Hosting build with no server backend. Use the pre-filled email button below (or configure NEXT_PUBLIC_FORMSPREE_ENDPOINT in .env.local for direct form delivery).",
+          "Email webhook is not configured yet. Use the pre-filled email button below (or set NEXT_PUBLIC_CONTACT_WEBHOOK_URL to your deployed Google Apps Script Web App URL).",
       });
       return;
     }
 
     try {
-      const res = await fetch(formspreeEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ name, email, subject, message }),
-      });
+      let delivered = false;
+      let errorMsg = "";
 
-      if (res.ok) {
+      if (webhookUrl) {
+        // Use text/plain so Google Apps Script Web App avoids CORS preflight OPTIONS
+        const res = await fetch(webhookUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8",
+          },
+          body: JSON.stringify({ name, email, subject, message }),
+        });
+
+        if (res.ok) {
+          const payload = (await res.json().catch(() => ({ ok: true }))) as {
+            ok?: boolean;
+            error?: string;
+          };
+          if (payload.ok !== false) {
+            delivered = true;
+          } else {
+            errorMsg = payload.error ?? "";
+          }
+        }
+      } else if (formspreeEndpoint) {
+        const res = await fetch(formspreeEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ name, email, subject, message }),
+        });
+        delivered = res.ok;
+      }
+
+      if (delivered) {
         playSound("portal");
         setSubmitState({
           type: "success",
-          text: "Message sent through the End Portal. Thanks for reaching out!",
+          text: "Message sent! Check your inbox for an automated confirmation email.",
         });
         setName("");
         setEmail("");
@@ -159,7 +187,9 @@ export default function ContactSection() {
       } else {
         setSubmitState({
           type: "error",
-          text: "Could not deliver via configured relay right now. Please email ashwinjain825@gmail.com directly.",
+          text:
+            errorMsg ||
+            "Could not deliver right now. Please use direct email at ashwinjain825@gmail.com.",
         });
       }
     } catch {
