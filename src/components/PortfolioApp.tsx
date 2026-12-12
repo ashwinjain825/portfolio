@@ -2,9 +2,11 @@
 
 import React from "react";
 import { WorldProvider } from "@/context/WorldContext";
+import { useInteractiveBlocks } from "@/utils/useInteractiveBlocks";
 import { useScrollReveal } from "@/utils/useScrollReveal";
 import AdvancementToast from "./AdvancementToast";
 import ContactSection from "./ContactSection";
+import CustomCursor from "./CustomCursor";
 import EducationSection from "./EducationSection";
 import ExperienceSection from "./ExperienceSection";
 import FirebaseAnalytics from "./FirebaseAnalytics";
@@ -17,12 +19,14 @@ import ProjectsSection from "./ProjectsSection";
 
 function PortfolioShell() {
   useScrollReveal();
+  useInteractiveBlocks();
 
   return (
     <>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+      <CustomCursor />
       <LoadingScreen />
       <MinecraftBackground />
       <Navbar />

@@ -147,6 +147,7 @@ export default function ProjectsSection() {
               <button
                 key={cat}
                 type="button"
+                data-interactive="tile"
                 className={`${styles.filterBtn} ${active ? styles.active : ""}`}
                 aria-pressed={active}
                 onClick={() => {
@@ -165,6 +166,8 @@ export default function ProjectsSection() {
           {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
+              data-interactive="project"
+              data-cursor="project"
               className={`${styles.card} ${
                 project.featured ? styles.featured : ""
               }`}
@@ -224,7 +227,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.linkBtn}
-                      onClick={() => playSound("click")}
+                      onClick={() => playSound("card")}
                     >
                       <FolderGit2 size={15} />
                       <span>GitHub</span>
@@ -236,7 +239,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${styles.linkBtn} ${styles.primaryLink}`}
-                      onClick={() => playSound("click")}
+                      onClick={() => playSound("card")}
                     >
                       <ExternalLink size={15} />
                       <span>Live Demo</span>
@@ -248,7 +251,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${styles.linkBtn} ${styles.primaryLink}`}
-                      onClick={() => playSound("click")}
+                      onClick={() => playSound("card")}
                     >
                       <Package size={15} />
                       <span>PyPI Package</span>

@@ -62,6 +62,7 @@ export default function EducationSection() {
           {educationList.map((edu, index) => (
             <article
               key={edu.id}
+              data-interactive="card"
               className={styles.eduCard}
               data-reveal=""
               style={{ "--reveal-delay": `${index * 70}ms` } as React.CSSProperties}
@@ -110,14 +111,18 @@ export default function EducationSection() {
 
         {/* Coursework & Continuous Learning */}
         <div className={styles.libraryGrid} data-reveal="">
-          <div className={styles.courseworkPanel}>
+          <div className={styles.courseworkPanel} data-interactive="card">
             <div className={styles.panelHead}>
               <BookOpen size={17} className={styles.panelIcon} />
               <h3>Relevant Academic Coursework</h3>
             </div>
             <div className={styles.courseGrid}>
               {relevantCoursework.map((course) => (
-                <div key={course.code} className={styles.courseCard}>
+                <div
+                  key={course.code}
+                  data-interactive="tile"
+                  className={styles.courseCard}
+                >
                   <span className={styles.courseCode}>{course.code}</span>
                   <span className={styles.courseTitle}>{course.title}</span>
                   <span className={styles.courseDomain}>{course.domain}</span>
@@ -126,7 +131,7 @@ export default function EducationSection() {
             </div>
           </div>
 
-          <aside className={styles.learningPanel}>
+          <aside className={styles.learningPanel} data-interactive="card">
             <div className={styles.panelHead}>
               <EnchantBookSprite size={20} />
               <h3>{learningFocus.title}</h3>

@@ -140,22 +140,25 @@ export default function HomeSection() {
             <div className={styles.ctaRow}>
               <a
                 href="#projects"
+                data-interactive="magnetic"
                 className={styles.primaryBtn}
-                onClick={() => playSound("click")}
+                onClick={() => playSound("nav")}
               >
                 <span>View Projects</span>
                 <ArrowDownRight size={18} />
               </a>
               <a
                 href="#contact"
+                data-interactive="magnetic"
                 className={styles.secondaryBtn}
-                onClick={() => playSound("click")}
+                onClick={() => playSound("nav")}
               >
                 <span>Contact Me</span>
               </a>
               <a
                 href={personalInfo.resumeUrl}
                 download="Ashwin_Jain_Resume.pdf"
+                data-interactive="magnetic"
                 className={styles.ghostBtn}
                 onClick={() => playSound("click")}
               >
@@ -175,6 +178,7 @@ export default function HomeSection() {
                         ? undefined
                         : "noopener noreferrer"
                     }
+                    data-interactive="tile"
                     className={styles.profilePill}
                     onClick={() => playSound("click")}
                   >
@@ -210,7 +214,7 @@ export default function HomeSection() {
                 </button>
               </div>
 
-              <div className={styles.avatarFrame}>
+              <div className={styles.avatarFrame} data-cursor="image">
                 <Image
                   src={personalInfo.photoUrl}
                   alt="Ashwin Jain standing at historic stone steps"
@@ -248,7 +252,7 @@ export default function HomeSection() {
 
         {/* STORY & INTERESTS (Unified inside Home — no separate About section) */}
         <div className={styles.storyGrid} data-reveal="">
-          <article className={styles.storyCard}>
+          <article className={styles.storyCard} data-interactive="card">
             <div className={styles.cardHeader}>
               <Sparkles size={16} className={styles.accentIcon} />
               <h2>Engineering Mindset & Journey</h2>
@@ -260,7 +264,7 @@ export default function HomeSection() {
             </div>
           </article>
 
-          <aside className={styles.interestsCard}>
+          <aside className={styles.interestsCard} data-interactive="card">
             <div className={styles.cardHeader}>
               <Terminal size={16} className={styles.accentIcon} />
               <h2>Core Technical Domains</h2>
@@ -307,8 +311,9 @@ export default function HomeSection() {
                 href={cp.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-interactive="card"
                 className={styles.cpCard}
-                onClick={() => playSound("click")}
+                onClick={() => playSound("card")}
               >
                 <div className={styles.cpTop}>
                   <span className={styles.cpPlatform}>{cp.platform}</span>
@@ -343,7 +348,11 @@ export default function HomeSection() {
 
           <div className={styles.skillsGrid}>
             {skillGroups.map((group) => (
-              <div key={group.id} className={styles.skillCard}>
+              <div
+                key={group.id}
+                data-interactive="card"
+                className={styles.skillCard}
+              >
                 <div className={styles.skillTop}>
                   <span className={styles.skillCode}>{group.minecraftLabel}</span>
                   <h3>{group.title}</h3>

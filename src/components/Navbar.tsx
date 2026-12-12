@@ -43,7 +43,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const handleNavClick = () => {
-    playSound("click");
+    playSound("nav");
     setMobileOpen(false);
   };
 
@@ -82,6 +82,7 @@ export default function Navbar() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
+                    data-interactive="tile"
                     className={`${styles.navLink} ${
                       isActive ? styles.active : ""
                     }`}

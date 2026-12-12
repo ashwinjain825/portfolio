@@ -306,6 +306,7 @@ export default function ContactSection() {
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-interactive="tile"
                         className={styles.socialTile}
                         onClick={() => playSound("click")}
                       >
@@ -480,6 +481,7 @@ export default function ContactSection() {
 
               <button
                 type="submit"
+                data-interactive="magnetic"
                 className={styles.submitBtn}
                 disabled={submitting}
               >

@@ -36,7 +36,7 @@ export default function ExperienceSection() {
                 <span className={styles.markerLine} />
               </div>
 
-              <div className={styles.logCard}>
+              <div className={styles.logCard} data-interactive="card">
                 <div className={styles.logMetaRow}>
                   <span className={styles.advancementBadge}>
                     {exp.advancementTitle}
@@ -76,7 +76,11 @@ export default function ExperienceSection() {
           </div>
           <div className={styles.achGrid}>
             {achievements.map((ach) => (
-              <article key={ach.id} className={styles.achCard}>
+              <article
+                key={ach.id}
+                data-interactive="card"
+                className={styles.achCard}
+              >
                 <div className={styles.achTop}>
                   <span className={styles.achBadge}>{ach.badge}</span>
                   <span className={styles.achPeriod}>{ach.period}</span>

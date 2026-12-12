@@ -9,7 +9,11 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { playMinecraftSound, type SoundEffectType } from "@/utils/sound";
+import {
+  playMinecraftSound,
+  unlockAudioContext,
+  type SoundEffectType,
+} from "@/utils/sound";
 
 export type SectionId =
   | "home"
@@ -46,6 +50,8 @@ interface WorldContextValue {
 
 const WorldContext = createContext<WorldContextValue | null>(null);
 
+const SFX_STORAGE_KEY = "aj_sfx_enabled";
+
 const SECTIONS: SectionId[] = [
   "home",
   "projects",
@@ -55,7 +61,8 @@ const SECTIONS: SectionId[] = [
 ];
 
 export function WorldProvider({ children }: { children: React.ReactNode }) {
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  // Enabled by default; audio playback unlocks cleanly on first permitted user gesture
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [discoveredIds, setDiscoveredIds] = useState<string[]>([]);
@@ -65,17 +72,52 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
   const [loaderDone, setLoaderDone] = useState(false);
 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const soundEnabledRef = useRef(true);
 
-  const playSound = useCallback(
-    (type: SoundEffectType) => {
-      playMinecraftSound(type, soundEnabled);
-    },
-    [soundEnabled]
-  );
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(SFX_STORAGE_KEY);
+      if (saved === "0") {
+        setSoundEnabled(false);
+        soundEnabledRef.current = false;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    const unlock = () => {
+      if (soundEnabledRef.current) {
+        unlockAudioContext();
+      }
+    };
+    window.addEventListener("pointerdown", unlock, { passive: true, once: true });
+    window.addEventListener("keydown", unlock, { passive: true, once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
+
+  const playSound = useCallback((type: SoundEffectType) => {
+    playMinecraftSound(type, soundEnabledRef.current);
+  }, []);
 
   const toggleSound = useCallback(() => {
+    unlockAudioContext();
     setSoundEnabled((prev) => {
       const next = !prev;
+      soundEnabledRef.current = next;
+      try {
+        localStorage.setItem(SFX_STORAGE_KEY, next ? "1" : "0");
+      } catch {
+        // Ignore storage restrictions
+      }
       if (next) {
         playMinecraftSound("xp", true);
       }
@@ -96,7 +138,10 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
       tone: "emerald" | "cyan" | "violet" = "emerald"
     ) => {
       setDiscoveredIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-      playMinecraftSound(tone === "violet" ? "portal" : "xp", soundEnabled);
+      playMinecraftSound(
+        tone === "violet" ? "portal" : "xp",
+        soundEnabledRef.current
+      );
       setActiveToast({ id, title, subtitle, tone });
 
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -104,7 +149,7 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
         setActiveToast(null);
       }, 4200);
     },
-    [soundEnabled]
+    []
   );
 
   useEffect(() => {
@@ -113,7 +158,9 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       const pct =
-        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        docHeight > 0
+          ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))
+          : 0;
       setScrollProgress(pct);
 
       const viewportAnchor = scrollTop + window.innerHeight * 0.32;

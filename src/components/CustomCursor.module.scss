@@ -1,0 +1,336 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.cursorLayer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    display: block;
+  }
+
+  &[data-visible="true"] {
+    opacity: 1;
+  }
+}
+
+.innerCore {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  background-color: var(--accent-lime);
+  border-radius: 1px;
+  box-shadow: 0 0 10px rgba(163, 230, 53, 0.75);
+  will-change: transform;
+  transition:
+    width 0.16s $ease-out-expo,
+    height 0.16s $ease-out-expo,
+    margin 0.16s $ease-out-expo,
+    background-color 0.18s ease,
+    opacity 0.16s ease,
+    border-radius 0.16s ease;
+}
+
+.outerFrame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  will-change: transform;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background-color: transparent;
+  transition:
+    width 0.22s $ease-out-expo,
+    height 0.22s $ease-out-expo,
+    margin 0.22s $ease-out-expo,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.18s ease,
+    scale 0.16s $ease-out-expo;
+}
+
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--accent-emerald);
+  transition:
+    border-color 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.cornerTL {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--accent-emerald);
+  border-left: 2px solid var(--accent-emerald);
+}
+
+.cornerTR {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--accent-emerald);
+  border-right: 2px solid var(--accent-emerald);
+}
+
+.cornerBL {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--accent-emerald);
+  border-left: 2px solid var(--accent-emerald);
+}
+
+.cornerBR {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--accent-emerald);
+  border-right: 2px solid var(--accent-emerald);
+}
+
+.stateLabel {
+  @include pixel-label;
+  font-size: 0.56rem;
+  color: var(--text-primary);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+// Interactive states
+.cursorLayer[data-state="link"] {
+  .outerFrame {
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    background-color: rgba(85, 201, 107, 0.08);
+  }
+
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    border-color: var(--accent-lime);
+    width: 8px;
+    height: 8px;
+  }
+
+  .innerCore {
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    margin-top: -2.5px;
+    background-color: var(--accent-emerald);
+  }
+}
+
+.cursorLayer[data-state="button"] {
+  .outerFrame {
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+    background-color: rgba(85, 201, 107, 0.12);
+    border: 1px solid rgba(163, 230, 53, 0.45);
+  }
+
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    border-color: var(--accent-lime);
+  }
+
+  .innerCore {
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+  }
+}
+
+.cursorLayer[data-state="project"] {
+  .outerFrame {
+    width: 64px;
+    height: 26px;
+    margin-left: -32px;
+    margin-top: -13px;
+    background-color: rgba(17, 22, 19, 0.92);
+    border: 1px solid var(--accent-emerald);
+  }
+
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    border-color: var(--accent-lime);
+  }
+
+  .stateLabel {
+    opacity: 1;
+    color: var(--accent-lime);
+  }
+
+  .innerCore {
+    opacity: 0;
+  }
+}
+
+.cursorLayer[data-state="image"] {
+  .outerFrame {
+    width: 58px;
+    height: 26px;
+    margin-left: -29px;
+    margin-top: -13px;
+    background-color: rgba(17, 22, 19, 0.92);
+    border: 1px solid var(--accent-cyan);
+  }
+
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    border-color: var(--accent-cyan);
+  }
+
+  .stateLabel {
+    opacity: 1;
+    color: var(--accent-cyan);
+  }
+
+  .innerCore {
+    opacity: 0;
+  }
+}
+
+.cursorLayer[data-state="drag"] {
+  .outerFrame {
+    width: 58px;
+    height: 26px;
+    margin-left: -29px;
+    margin-top: -13px;
+    background-color: rgba(17, 22, 19, 0.92);
+    border: 1px solid var(--accent-violet);
+  }
+
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    border-color: var(--accent-violet);
+  }
+
+  .stateLabel {
+    opacity: 1;
+    color: var(--accent-violet);
+  }
+
+  .innerCore {
+    opacity: 0;
+  }
+}
+
+.cursorLayer[data-state="text"] {
+  .outerFrame {
+    width: 14px;
+    height: 24px;
+    margin-left: -7px;
+    margin-top: -12px;
+    opacity: 0.45;
+  }
+
+  .innerCore {
+    width: 2px;
+    height: 20px;
+    margin-left: -1px;
+    margin-top: -10px;
+    background-color: var(--accent-emerald);
+    border-radius: 1px;
+  }
+}
+
+.cursorLayer[data-state="disabled"] {
+  .outerFrame {
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+  }
+
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    border-color: var(--accent-redstone);
+  }
+
+  .innerCore {
+    width: 12px;
+    height: 2px;
+    margin-left: -6px;
+    margin-top: -1px;
+    background-color: var(--accent-redstone);
+    box-shadow: none;
+  }
+}
+
+.cursorLayer[data-scrolling="true"] .outerFrame {
+  height: 36px;
+  margin-top: -18px;
+  border-color: var(--accent-cyan);
+}
+
+.cursorLayer[data-clicking="true"] .outerFrame {
+  scale: 0.8;
+}
+
+.clickRipple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border: 1.5px solid var(--accent-lime);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rippleActive {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: voxelClickRipple 0.42s $ease-out-expo forwards;
+  }
+}
+
+@keyframes voxelClickRipple {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}

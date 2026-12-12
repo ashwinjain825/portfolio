@@ -9,49 +9,216 @@
   background-color: var(--bg-void);
 }
 
+// Seamless 48px-periodic grid + halftone matrix
 .chunkGrid {
   position: absolute;
-  inset: 0;
+  inset: -48px;
   background-image:
-    radial-gradient(rgba(163, 230, 53, 0.14) 1px, transparent 1px),
-    linear-gradient(to right, rgba(85, 201, 107, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(85, 201, 107, 0.035) 1px, transparent 1px);
+    radial-gradient(rgba(163, 230, 53, 0.13) 1px, transparent 1px),
+    linear-gradient(to right, rgba(85, 201, 107, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 201, 107, 0.036) 1px, transparent 1px);
   background-size: 24px 24px, 48px 48px, 48px 48px;
   mask-image: radial-gradient(
-    ellipse 85% 75% at 50% 25%,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.25) 65%,
+    ellipse 88% 78% at 50% 42%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.35) 68%,
     transparent 100%
   );
+  will-change: transform;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: driftGrid 28s linear infinite;
+  }
+}
+
+@keyframes driftGrid {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(48px, 48px, 0);
+  }
 }
 
 .ambientGlowTop {
   position: absolute;
-  top: -18%;
+  top: -20%;
   left: 50%;
-  width: min(72rem, 110vw);
-  height: 36rem;
-  transform: translateX(-50%);
+  width: min(74rem, 115vw);
+  height: 38rem;
+  transform: translate3d(-50%, 0, 0);
   background: radial-gradient(
     ellipse at center,
-    rgba(85, 201, 107, 0.11) 0%,
-    rgba(56, 189, 248, 0.04) 45%,
-    transparent 75%
+    rgba(85, 201, 107, 0.12) 0%,
+    rgba(56, 189, 248, 0.045) 45%,
+    transparent 74%
   );
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: auroraOrbitTop 22s ease-in-out infinite alternate;
+  }
+}
+
+.ambientGlowMid {
+  position: absolute;
+  top: 32%;
+  right: -14%;
+  width: min(52rem, 85vw);
+  height: 34rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.065) 0%,
+    rgba(85, 201, 107, 0.03) 48%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: auroraOrbitMid 28s ease-in-out infinite alternate;
+  }
 }
 
 .ambientGlowBottom {
   position: absolute;
-  bottom: -18%;
+  bottom: -20%;
   left: 50%;
-  width: min(64rem, 105vw);
-  height: 32rem;
-  transform: translateX(-50%);
+  width: min(68rem, 110vw);
+  height: 34rem;
+  transform: translate3d(-50%, 0, 0);
   background: radial-gradient(
     ellipse at center,
-    rgba(167, 139, 250, 0.1) 0%,
+    rgba(167, 139, 250, 0.11) 0%,
+    rgba(56, 189, 248, 0.035) 45%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: auroraOrbitBottom 26s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes auroraOrbitTop {
+  0% {
+    transform: translate3d(-54%, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(-46%, 32px, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-51%, 14px, 0) scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+@keyframes auroraOrbitMid {
+  0% {
+    transform: translate3d(0, -24px, 0) scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-90px, 44px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes auroraOrbitBottom {
+  0% {
+    transform: translate3d(-46%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-55%, -34px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.lightTrailOne,
+.lightTrailTwo {
+  position: absolute;
+  width: 48vw;
+  height: 1px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.lightTrailOne {
+  top: 26%;
+  left: -50vw;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(85, 201, 107, 0.28) 50%,
+    transparent 100%
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sweepTrailRight 18s linear infinite;
+  }
+}
+
+.lightTrailTwo {
+  top: 68%;
+  right: -50vw;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.24) 50%,
+    transparent 100%
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sweepTrailLeft 24s linear -9s infinite;
+  }
+}
+
+@keyframes sweepTrailRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(160vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sweepTrailLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-160vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+.cursorAura {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--cursor-x, -999px) var(--cursor-y, -999px),
+    rgba(85, 201, 107, 0.055) 0%,
+    rgba(56, 189, 248, 0.02) 38%,
     transparent 70%
   );
+
+  @media (hover: hover) and (pointer: fine) {
+    display: block;
+  }
 }
 
 .particles {
@@ -61,8 +228,10 @@
 
 .particle {
   position: absolute;
+  bottom: -16px;
   border-radius: 1px;
   opacity: 0.35;
+  will-change: transform, opacity;
 
   &.emerald {
     background: var(--accent-emerald);
@@ -78,17 +247,24 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: floatPixel 7.5s ease-in-out var(--p-delay, 0s) infinite alternate;
+    animation: riseParticle var(--p-duration, 24s) linear var(--p-delay, 0s)
+      infinite;
   }
 }
 
-@keyframes floatPixel {
-  from {
+@keyframes riseParticle {
+  0% {
     transform: translate3d(0, 0, 0);
-    opacity: 0.22;
+    opacity: 0;
   }
-  to {
-    transform: translate3d(0, -18px, 0);
-    opacity: 0.65;
+  12% {
+    opacity: 0.52;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(18px, -112vh, 0);
+    opacity: 0;
   }
 }
