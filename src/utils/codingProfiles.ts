@@ -5,7 +5,7 @@ export interface LiveProfileState extends CompetitiveProfile {
   secondaryMetric?: string;
 }
 
-const CACHE_KEY = "aj_live_cp_profiles_v1";
+const CACHE_KEY = "aj_live_cp_profiles_v2";
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
 async function fetchJsonWithTimeout<T>(url: string, timeoutMs = 7000): Promise<T> {
@@ -31,11 +31,11 @@ async function fetchLeetCode(): Promise<Partial<LiveProfileState>> {
 
   try {
     solvedData = await fetchJsonWithTimeout(
-      "https://leetcode-api-faisalshohag.vercel.app/ashwinjain825"
+      "https://leetcode-api-faisalshohag.vercel.app/ashwinjain8253"
     );
   } catch {
     solvedData = await fetchJsonWithTimeout(
-      "https://leetcode-stats.tashif.codes/ashwinjain825"
+      "https://leetcode-stats.tashif.codes/ashwinjain8253"
     );
   }
 
@@ -46,7 +46,7 @@ async function fetchLeetCode(): Promise<Partial<LiveProfileState>> {
     const contestData = await fetchJsonWithTimeout<{
       contestRating?: number;
       contestAttend?: number;
-    }>("https://alfa-leetcode-api.onrender.com/ashwinjain825/contest");
+    }>("https://alfa-leetcode-api.onrender.com/ashwinjain8253/contest");
     if (typeof contestData.contestRating === "number") {
       contestRating = Math.round(contestData.contestRating);
     }

@@ -85,7 +85,7 @@ export default function HomeSection() {
     },
     {
       label: "LeetCode",
-      href: "https://leetcode.com/u/ashwinjain825/",
+      href: "https://leetcode.com/u/ashwinjain8253/",
       icon: <Code2 size={16} />,
     },
     {

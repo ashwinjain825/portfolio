@@ -50,6 +50,6 @@ This repository hosts the source code for my personal developer portfolio websit
 | **Live Portfolio** | [ashwin-jain.web.app](https://ashwin-jain.web.app) |
 | **GitHub** | [github.com/ashwinjain825](https://github.com/ashwinjain825) |
 | **LinkedIn** | [linkedin.com/in/ashwinjain825](https://www.linkedin.com/in/ashwinjain825) |
-| **LeetCode** | [leetcode.com/u/ashwinjain825](https://leetcode.com/u/ashwinjain825/) |
+| **LeetCode** | [leetcode.com/u/ashwinjain8253](https://leetcode.com/u/ashwinjain8253/) |
 | **CodeChef** | [codechef.com/users/ashwinjain825](https://www.codechef.com/users/ashwinjain825) |
 | **Codeforces** | [codeforces.com/profile/ashwinjain825](https://codeforces.com/profile/ashwinjain825) |

@@ -31,8 +31,8 @@ export const socialLinks: SocialLinkItem[] = [
   {
     id: "leetcode",
     label: "LeetCode",
-    handle: "u/ashwinjain825",
-    url: "https://leetcode.com/u/ashwinjain825/",
+    handle: "u/ashwinjain8253",
+    url: "https://leetcode.com/u/ashwinjain8253/",
     category: "coding",
   },
   {

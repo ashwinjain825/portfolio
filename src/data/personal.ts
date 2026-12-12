@@ -136,12 +136,12 @@ export const competitiveProfiles: CompetitiveProfile[] = [
   {
     id: "leetcode",
     platform: "LeetCode",
-    handle: "ashwinjain825",
+    handle: "ashwinjain8253",
     rating: "1708",
     rankOrBadge: "150+ Solved",
     detail: "Algorithmic problem solving across trees, DP, and graphs",
     snapshotNote: "Snapshot: Nov 21, 2026",
-    url: "https://leetcode.com/u/ashwinjain825/",
+    url: "https://leetcode.com/u/ashwinjain8253/",
   },
   {
     id: "codechef",
