@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   ArrowDownRight,
@@ -12,14 +12,16 @@ import {
   Mail,
   MapPin,
   Pickaxe,
+  RefreshCw,
   Sparkles,
   Terminal,
 } from "lucide-react";
+import { personalInfo, skillGroups } from "@/data/personal";
 import {
-  competitiveProfiles,
-  personalInfo,
-  skillGroups,
-} from "@/data/personal";
+  fetchAllCodingProfiles,
+  getInitialProfiles,
+  type LiveProfileState,
+} from "@/utils/codingProfiles";
 import { useWorld } from "@/context/WorldContext";
 import {
   CreeperSprite,
@@ -32,6 +34,32 @@ import styles from "./HomeSection.module.scss";
 export default function HomeSection() {
   const { discoverEasterEgg, playSound, discoveredIds } = useWorld();
   const [oreMined, setOreMined] = useState(false);
+  const [profiles, setProfiles] = useState<LiveProfileState[]>(() =>
+    getInitialProfiles()
+  );
+  const [syncingProfiles, setSyncingProfiles] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchAllCodingProfiles()
+      .then((data) => {
+        if (active) setProfiles(data);
+      })
+      .finally(() => {
+        if (active) setSyncingProfiles(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleRefreshProfiles = () => {
+    playSound("click");
+    setSyncingProfiles(true);
+    fetchAllCodingProfiles(true)
+      .then((data) => setProfiles(data))
+      .finally(() => setSyncingProfiles(false));
+  };
 
   const handleMineEmerald = () => {
     playSound("mine");
@@ -252,13 +280,28 @@ export default function HomeSection() {
 
         {/* COMPETITIVE PROGRAMMING SNAPSHOT */}
         <div className={styles.subBlock} data-reveal="">
-          <div className={styles.subHeader}>
-            <span className="section-kicker">ARENA_STATS // COMPETITIVE PROGRAMMING</span>
-            <h2 className={styles.subTitle}>Problem Solving & Coding Profiles</h2>
+          <div className={styles.subHeaderRow}>
+            <div className={styles.subHeader}>
+              <span className="section-kicker">ARENA_STATS // COMPETITIVE PROGRAMMING</span>
+              <h2 className={styles.subTitle}>Problem Solving & Coding Profiles</h2>
+            </div>
+            <button
+              type="button"
+              className={styles.refreshBtn}
+              onClick={handleRefreshProfiles}
+              disabled={syncingProfiles}
+              aria-label="Refresh live coding profile statistics"
+            >
+              <RefreshCw
+                size={14}
+                className={syncingProfiles ? styles.spinning : undefined}
+              />
+              <span>{syncingProfiles ? "Syncing APIs..." : "Refresh Live"}</span>
+            </button>
           </div>
 
           <div className={styles.cpGrid}>
-            {competitiveProfiles.map((cp) => (
+            {profiles.map((cp) => (
               <a
                 key={cp.id}
                 href={cp.url}
@@ -269,7 +312,16 @@ export default function HomeSection() {
               >
                 <div className={styles.cpTop}>
                   <span className={styles.cpPlatform}>{cp.platform}</span>
-                  <ExternalLink size={15} className={styles.cpArrow} />
+                  <div className={styles.cpTopRight}>
+                    <span
+                      className={`${styles.livePill} ${
+                        cp.isLive ? styles.isLive : ""
+                      }`}
+                    >
+                      {cp.isLive ? "LIVE" : "BASE"}
+                    </span>
+                    <ExternalLink size={15} className={styles.cpArrow} />
+                  </div>
                 </div>
                 <div className={styles.cpMetric}>
                   <span className={styles.cpRating}>{cp.rating}</span>
