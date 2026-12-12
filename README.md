@@ -1,54 +1,55 @@
-# Ashwin Jain — Developer Portfolio
+<div align="center">
 
-Personal developer portfolio built with **Next.js (App Router, Static Export)**, **TypeScript**, **SCSS Modules**, and **Lucide React**, deployed 24/7 on **Firebase Hosting** (`https://ashwin-jain.web.app`) with **zero backend server required**.
+# Ashwin Jain
 
-## Tech Stack
+**B.Tech in Artificial Intelligence & Data Science · IIITDM Kurnool**
 
-- **Framework:** Next.js (App Router, `output: "export"` static HTML/CSS/JS)
-- **Language:** TypeScript (strict mode)
-- **Styling:** SCSS & CSS Modules (`src/styles/_tokens.scss`, `src/styles/_mixins.scss`, component `.module.scss`)
-- **Icons:** Lucide React + custom SVG pixel-art sprites
-- **Fonts:** Inter, Space Grotesk, JetBrains Mono, Silkscreen (via `next/font/google`)
-- **Live Coding Profiles:** Client-side API fetching for LeetCode, CodeChef, Codeforces, and GitHub (`src/utils/codingProfiles.ts`)
+[![Explore Live Portfolio](https://img.shields.io/badge/Explore_My_Portfolio-ashwin--jain.web.app-55C96B?style=for-the-badge&labelColor=090B0A)](https://ashwin-jain.web.app)
+[![GitHub](https://img.shields.io/badge/GitHub-ashwinjain825-171E19?style=for-the-badge&logo=github&logoColor=F5F7F5)](https://github.com/ashwinjain825)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ashwinjain825-171E19?style=for-the-badge&logo=linkedin&logoColor=55C96B)](https://www.linkedin.com/in/ashwinjain825)
 
-## Structure
+</div>
 
-- `src/data/` — Centralized, editable content modules (`personal.ts`, `projects.ts`, `education.ts`, `experience.ts`, `socialLinks.ts`)
-- `src/components/` — Modular UI sections (`LoadingScreen`, `Navbar`, `HomeSection`, `ManifestoReveal`, `ProjectsSection`, `EducationSection`, `ExperienceSection`, `ContactSection`, `Footer`, `AdvancementToast`, `MinecraftArt`, `MinecraftBackground`, `FirebaseAnalytics`)
-- `src/context/WorldContext.tsx` — Scroll XP progress, active section tracking, optional Web Audio sound toggle (muted by default), and Advancement Easter egg state
-- `scripts/google-apps-script/Code.gs` — Serverless Google Apps Script mailer sending themed dark HTML emails (owner notification + sender auto-reply)
-- `firebase.json` & `.firebaserc` — Classic Firebase Hosting config serving the static `out/` build for `ashwin-jain`
+---
 
-## Running Locally
+## Explore My Portfolio
 
-```bash
-npm install
-npm run dev
-```
+**[https://ashwin-jain.web.app](https://ashwin-jain.web.app)**
 
-Open `http://localhost:3000` in your browser.
+> Visit the live site for the full interactive experience—featuring my engineering projects, academic journey, community leadership, live competitive programming profiles, and contact portal.
 
-## Deploying to Firebase Hosting (Zero Backend)
+---
 
-```bash
-npm run build
-npx -y firebase-tools@latest deploy --only hosting
-```
+## About Me
 
-## Contact Form HTML Email Setup (Google Apps Script — Free 24/7)
+I am **Ashwin Jain**, a Second-Year **B.Tech** undergraduate in **Artificial Intelligence and Data Science** at the **Indian Institute of Information Technology, Design and Manufacturing, Kurnool (IIITDM Kurnool)**.
 
-1. Open [Google Apps Script](https://script.google.com) and create a new project.
-2. Copy the full contents of `scripts/google-apps-script/Code.gs` into `Code.gs`.
-3. (Optional) Run `testTemplates()` once in the editor to authorize Gmail/Mail permissions and preview both dark HTML emails in your inbox.
-4. Click **Deploy → New deployment → Web app**, set **Execute as: Me** and **Who has access: Anyone**, and copy the Web App URL (`https://script.google.com/macros/s/.../exec`).
-5. Create `.env.local` in this workspace:
-   ```env
-   NEXT_PUBLIC_CONTACT_WEBHOOK_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
-   ```
-6. Rebuild and redeploy to Firebase Hosting:
-   ```bash
-   npm run build
-   npx -y firebase-tools@latest deploy --only hosting
-   ```
+- **Interests:** Competitive Programming, Data Structures and Algorithms, Full-Stack Development, Artificial Intelligence, and exploring new technologies.
+- **Community & Leadership:** Google Student Ambassador, Sub-Coordinator (DevOps) at GDG on Campus IIITDM Kurnool, Sub-Coordinator at DataWorks Club, and active participant in campus technical communities.
 
-*(Alternatively, `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is also supported if you prefer Formspree. When neither variable is set, the form validates inputs client-side and offers a pre-filled `mailto:ashwinjain825@gmail.com` button.)*
+I focus on building practical software, open-source Python libraries, and working systems that connect strong algorithmic fundamentals with real-world problem solving.
+
+---
+
+## About This Repository
+
+This repository hosts the source code for my personal developer portfolio website. It is designed to:
+
+- Present my personal profile, technical interests, and engineering mindset.
+- Highlight my technical projects, open-source packages, and live demos.
+- Share my educational qualifications and academic coursework.
+- Document my leadership roles, technical workshops, contributions, and extracurricular milestones.
+- Provide direct channels to connect and collaborate.
+
+---
+
+## Connect With Me
+
+| Platform | Profile |
+| :--- | :--- |
+| **Live Portfolio** | [ashwin-jain.web.app](https://ashwin-jain.web.app) |
+| **GitHub** | [github.com/ashwinjain825](https://github.com/ashwinjain825) |
+| **LinkedIn** | [linkedin.com/in/ashwinjain825](https://www.linkedin.com/in/ashwinjain825) |
+| **LeetCode** | [leetcode.com/u/ashwinjain825](https://leetcode.com/u/ashwinjain825/) |
+| **CodeChef** | [codechef.com/users/ashwinjain825](https://www.codechef.com/users/ashwinjain825) |
+| **Codeforces** | [codeforces.com/profile/ashwinjain825](https://codeforces.com/profile/ashwinjain825) |
