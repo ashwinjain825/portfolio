@@ -2,29 +2,43 @@
 
 import React, { useEffect, useState } from "react";
 import { useWorld } from "@/context/WorldContext";
-import { CreeperSprite, GrassBlockSprite } from "./MinecraftArt";
 import styles from "./LoadingScreen.module.scss";
 
-const LOAD_STAGES = [
-  { pct: 18, msg: "Generating World..." },
-  { pct: 42, msg: "Loading Chunks..." },
-  { pct: 68, msg: "Building Terrain..." },
-  { pct: 88, msg: "Preparing Inventory..." },
-  { pct: 100, msg: "Entering Ashwin's World..." },
+const GRID_SIZE = 11; // 11x11 = 121 chunks centered at (5, 5)
+const CENTER = 5;
+
+const STAGE_MESSAGES = [
+  { minPct: 0, text: "Generating World..." },
+  { minPct: 22, text: "Loading Chunks..." },
+  { minPct: 48, text: "Building Terrain..." },
+  { minPct: 76, text: "Preparing Spawn Area..." },
+  { minPct: 98, text: "Entering Ashwin's World..." },
 ];
 
-// 5x5 voxel terrain assembly map (0 = empty, 1 = stone, 2 = grass, 3 = diamond/emerald)
-const VOXEL_GRID = [
-  0, 0, 2, 0, 0,
-  0, 2, 2, 2, 0,
-  2, 1, 3, 1, 2,
-  1, 1, 1, 1, 1,
-  1, 3, 1, 1, 1,
-];
+// Deterministic radial + slight pseudo-random offset per chunk so it fills organically like Minecraft
+const CHUNKS = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, idx) => {
+  const row = Math.floor(idx / GRID_SIZE);
+  const col = idx % GRID_SIZE;
+  const dx = Math.abs(col - CENTER);
+  const dy = Math.abs(row - CENTER);
+  const dist = Math.max(dx, dy) + Math.hypot(dx, dy) * 0.28;
+  const jitter = ((row * 17 + col * 31) % 7) * 1.8;
+  const threshold = Math.min(94, Math.round(dist * 12.5 + jitter));
+  return { id: idx, row, col, dist, threshold };
+});
+
+function getChunkPhase(pct: number, threshold: number, isCenter: boolean) {
+  if (pct < threshold) return "empty";
+  const delta = pct - threshold;
+  if (delta < 8) return "carving";
+  if (delta < 17) return "lighting";
+  if (isCenter) return "spawn";
+  return "loaded";
+}
 
 export default function LoadingScreen() {
   const { setLoaderDone } = useWorld();
-  const [stageIdx, setStageIdx] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -35,10 +49,10 @@ export default function LoadingScreen() {
 
     const alreadyVisited =
       typeof sessionStorage !== "undefined" &&
-      sessionStorage.getItem("aj_world_loaded") === "1";
+      sessionStorage.getItem("aj_mc_world_loaded_v2") === "1";
 
     if (prefersReduced || alreadyVisited) {
-      setStageIdx(LOAD_STAGES.length - 1);
+      setProgress(100);
       setExiting(true);
       const t = setTimeout(() => {
         setDismissed(true);
@@ -47,118 +61,114 @@ export default function LoadingScreen() {
       return () => clearTimeout(t);
     }
 
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const timings = [160, 380, 650, 940, 1220];
+    const durationMs = 2000;
+    const startTime = performance.now();
+    let rafId = 0;
+    let exitTimer: ReturnType<typeof setTimeout> | null = null;
+    let doneTimer: ReturnType<typeof setTimeout> | null = null;
 
-    timings.forEach((ms, idx) => {
-      timers.push(
-        setTimeout(() => {
-          setStageIdx(idx);
-        }, ms)
-      );
-    });
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / durationMs);
+      // Smooth ease-out curve so spawn area finishes crisp at 100%
+      const eased = 1 - Math.pow(1 - t, 2.1);
+      const nextPct = Math.min(100, Math.round(eased * 100));
+      setProgress(nextPct);
 
-    timers.push(
-      setTimeout(() => {
-        setExiting(true);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
         try {
-          sessionStorage.setItem("aj_world_loaded", "1");
+          sessionStorage.setItem("aj_mc_world_loaded_v2", "1");
         } catch {
           // ignore storage restrictions
         }
-      }, 1520)
-    );
+        exitTimer = setTimeout(() => {
+          setExiting(true);
+        }, 220);
+        doneTimer = setTimeout(() => {
+          setDismissed(true);
+          setLoaderDone(true);
+        }, 720);
+      }
+    };
 
-    timers.push(
-      setTimeout(() => {
-        setDismissed(true);
-        setLoaderDone(true);
-      }, 2050)
-    );
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
-      timers.forEach(clearTimeout);
+      window.cancelAnimationFrame(rafId);
+      if (exitTimer) clearTimeout(exitTimer);
+      if (doneTimer) clearTimeout(doneTimer);
     };
   }, [setLoaderDone]);
 
   const handleSkip = () => {
     try {
-      sessionStorage.setItem("aj_world_loaded", "1");
+      sessionStorage.setItem("aj_mc_world_loaded_v2", "1");
     } catch {
       // ignore
     }
+    setProgress(100);
     setExiting(true);
     setTimeout(() => {
       setDismissed(true);
       setLoaderDone(true);
-    }, 320);
+    }, 280);
   };
 
   if (dismissed) return null;
 
-  const currentStage = LOAD_STAGES[stageIdx] ?? LOAD_STAGES[0];
+  const currentStage =
+    [...STAGE_MESSAGES].reverse().find((s) => progress >= s.minPct) ??
+    STAGE_MESSAGES[0];
 
   return (
     <div
       className={`${styles.overlay} ${exiting ? styles.exiting : ""}`}
       role="status"
       aria-live="polite"
-      aria-label="Loading Ashwin Jain portfolio world"
+      aria-label="Generating Ashwin Jain portfolio world"
     >
-      <div className={styles.gridBackdrop} aria-hidden="true" />
+      <div className={styles.dirtPattern} aria-hidden="true" />
+      <div className={styles.vignette} aria-hidden="true" />
 
-      <div className={styles.centerCard}>
-        <div className={styles.headerRow}>
-          <GrassBlockSprite size={20} />
-          <span className={styles.worldTag}>SEED: ASHWIN-2029 // OVERWORLD</span>
-        </div>
+      <div className={styles.worldGenContainer}>
+        <p className={styles.stageTitle}>{currentStage.text}</p>
 
-        <div className={styles.terrainAssembly} aria-hidden="true">
-          {VOXEL_GRID.map((cell, i) => {
-            const threshold = (i % 5) * 18;
-            const visible = cell !== 0 && currentStage.pct >= threshold;
-            const cellClass =
-              cell === 2
-                ? styles.grassCell
-                : cell === 3
-                ? styles.oreCell
-                : cell === 1
-                ? styles.stoneCell
-                : styles.emptyCell;
-
-            return (
-              <span
-                key={i}
-                className={`${styles.voxel} ${cellClass} ${
-                  visible ? styles.voxelVisible : ""
-                }`}
-                style={{ transitionDelay: `${(i % 5) * 35}ms` }}
-              />
-            );
-          })}
-          <div className={styles.creeperPeek}>
-            <CreeperSprite size={28} />
+        {/* Iconic Minecraft Chunk Generation Square */}
+        <div className={styles.chunkMapFrame} aria-hidden="true">
+          <div className={styles.chunkGrid}>
+            {CHUNKS.map((chunk) => {
+              const isCenter = chunk.row === CENTER && chunk.col === CENTER;
+              const phase = getChunkPhase(progress, chunk.threshold, isCenter);
+              return (
+                <span
+                  key={chunk.id}
+                  className={`${styles.chunkCell} ${styles[phase]}`}
+                />
+              );
+            })}
           </div>
         </div>
 
-        <div className={styles.statusBlock}>
-          <p className={styles.stageMsg}>{currentStage.msg}</p>
-          <div className={styles.progressTrack}>
-            <div
-              className={styles.progressFill}
-              style={{ width: `${currentStage.pct}%` }}
-            />
-          </div>
-          <div className={styles.metaRow}>
-            <span className={styles.pctText}>{currentStage.pct}%</span>
-            <button
-              type="button"
-              className={styles.skipBtn}
-              onClick={handleSkip}
-            >
-              Skip Intro →
-            </button>
-          </div>
+        <p className={styles.percentText}>{progress}%</p>
+
+        <div className={styles.mcBarTrack} aria-hidden="true">
+          <div
+            className={styles.mcBarFill}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <div className={styles.footerRow}>
+          <span className={styles.seedLabel}>SEED: ASHWIN-2029 // OVERWORLD</span>
+          <button
+            type="button"
+            className={styles.skipBtn}
+            onClick={handleSkip}
+          >
+            Skip
+          </button>
         </div>
       </div>
     </div>

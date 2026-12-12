@@ -8,7 +8,7 @@
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background-color: #070908;
+  background-color: #100c08;
   transition:
     opacity 0.5s $ease-out-expo,
     transform 0.55s $ease-out-expo;
@@ -16,156 +16,152 @@
 
 .exiting {
   opacity: 0;
-  transform: scale(1.03);
+  transform: scale(1.045);
   pointer-events: none;
 }
 
-.gridBackdrop {
+// Classic darkened Minecraft dirt-block tiled background
+.dirtPattern {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(85, 201, 107, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(85, 201, 107, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(circle at center, #000 10%, transparent 75%);
+  opacity: 0.92;
+  background-color: #1a120c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2319120c'/%3E%3Crect x='0' y='0' width='3' height='2' fill='%23231910'/%3E%3Crect x='5' y='1' width='2' height='2' fill='%23120d08'/%3E%3Crect x='10' y='0' width='4' height='2' fill='%23271c12'/%3E%3Crect x='2' y='4' width='3' height='2' fill='%23120d08'/%3E%3Crect x='7' y='3' width='3' height='2' fill='%23231910'/%3E%3Crect x='13' y='5' width='2' height='2' fill='%23120d08'/%3E%3Crect x='1' y='8' width='2' height='2' fill='%23281d13'/%3E%3Crect x='5' y='7' width='4' height='2' fill='%231e150e'/%3E%3Crect x='11' y='9' width='3' height='2' fill='%23120d08'/%3E%3Crect x='0' y='12' width='4' height='2' fill='%23120d08'/%3E%3Crect x='6' y='11' width='3' height='2' fill='%23261b12'/%3E%3Crect x='11' y='13' width='4' height='2' fill='%2320160f'/%3E%3Crect x='3' y='14' width='2' height='2' fill='%23281d13'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
 }
 
-.centerCard {
-  position: relative;
-  width: min(100%, 24rem);
-  padding: 1.5rem;
-  background: rgba(17, 22, 19, 0.94);
-  border: 1px solid var(--border-bright);
-  border-radius: $radius-md;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.35rem;
-  @include voxel-corners(var(--accent-emerald), 8px);
-}
-
-.headerRow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.worldTag {
-  @include pixel-label;
-  font-size: 0.65rem;
-  color: var(--text-secondary);
-}
-
-.terrainAssembly {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, 26px);
-  grid-template-rows: repeat(5, 26px);
-  gap: 4px;
-  padding: 0.6rem;
-  background: rgba(9, 11, 10, 0.75);
-  border: 1px solid var(--border-subtle);
-  border-radius: $radius-sm;
-}
-
-.voxel {
-  width: 26px;
-  height: 26px;
-  border-radius: 2px;
-  opacity: 0;
-  transform: translateY(-10px) scale(0.8);
-  transition:
-    opacity 0.3s $ease-out-expo,
-    transform 0.3s $ease-out-expo;
-}
-
-.voxelVisible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.emptyCell {
-  background: transparent;
-}
-
-.grassCell {
-  background: linear-gradient(180deg, #55c96b 0%, #55c96b 34%, #5b3e28 35%, #462f1d 100%);
-  border: 1px solid rgba(163, 230, 53, 0.35);
-}
-
-.stoneCell {
-  background: #2b322e;
-  border: 1px solid #3c4640;
-}
-
-.oreCell {
-  background: radial-gradient(circle at 40% 40%, #38bdf8 0%, #2b322e 65%);
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
-}
-
-.creeperPeek {
+.vignette {
   position: absolute;
-  right: -12px;
-  bottom: -10px;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(9, 11, 10, 0.25) 0%,
+    rgba(9, 11, 10, 0.85) 85%
+  );
 }
 
-.statusBlock {
-  width: 100%;
+.worldGenContainer {
+  position: relative;
+  width: min(100%, 21rem);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 1rem;
 }
 
-.stageMsg {
+.stageTitle {
   @include pixel-label;
-  font-size: 0.75rem;
-  color: var(--accent-emerald);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  color: #f5f7f5;
+  text-shadow: 2px 2px 0 #000000;
   text-align: center;
-  min-height: 1.1em;
+  min-height: 1.4em;
 }
 
-.progressTrack {
+.chunkMapFrame {
+  padding: 6px;
+  background: #050605;
+  border: 2px solid #28332b;
+  box-shadow:
+    inset 0 0 0 2px #000000,
+    0 20px 50px rgba(0, 0, 0, 0.78);
+}
+
+.chunkGrid {
+  display: grid;
+  grid-template-columns: repeat(11, 14px);
+  grid-template-rows: repeat(11, 14px);
+  gap: 1px;
+  background: #070908;
+
+  @include respond-above($bp-sm) {
+    grid-template-columns: repeat(11, 16px);
+    grid-template-rows: repeat(11, 16px);
+  }
+}
+
+.chunkCell {
   width: 100%;
-  height: 8px;
-  padding: 1px;
-  background: var(--bg-void);
-  border: 1px solid var(--border-bright);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #55c96b, #a3e635);
-  transition: width 0.25s $ease-out-expo;
+  transition: background-color 0.14s ease;
+
+  &.empty {
+    background-color: #0b0e0c;
+  }
+
+  // Early generation passes (stone / structure / carver)
+  &.carving {
+    background-color: #36413b;
+  }
+
+  // Lighting & biome feature pass
+  &.lighting {
+    background-color: #d97706;
+  }
+
+  // Completed Overworld chunks
+  &.loaded {
+    background-color: #55c96b;
+  }
+
+  // Exact Spawn Chunk (0, 0)
+  &.spawn {
+    background-color: #f5f7f5;
+    box-shadow: 0 0 8px rgba(163, 230, 53, 0.85);
+  }
 }
 
-.metaRow {
+.percentText {
+  @include pixel-label;
+  font-size: 0.86rem;
+  color: #f5f7f5;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.mcBarTrack {
+  width: 100%;
+  height: 10px;
+  background: #000000;
+  border: 2px solid #3c4d41;
+  padding: 1px;
+}
+
+.mcBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #55c96b 0%, #a3e635 100%);
+  transition: width 0.08s linear;
+}
+
+.footerRow {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }
 
-.pctText {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+.seedLabel {
+  @include pixel-label;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  text-shadow: 1px 1px 0 #000000;
 }
 
 .skipBtn {
-  background: transparent;
-  border: 0;
-  padding: 0.25rem 0.4rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.76rem;
-  color: var(--text-muted);
+  @include pixel-label;
+  font-size: 0.6rem;
+  background: rgba(17, 22, 19, 0.75);
+  border: 1px solid #3c4d41;
+  border-radius: 2px;
+  padding: 0.3rem 0.55rem;
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 
   &:hover {
+    border-color: var(--accent-emerald);
     color: var(--text-primary);
   }
 }
