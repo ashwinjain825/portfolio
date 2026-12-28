@@ -1,0 +1,71 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.subBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.subHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skillsGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+
+  @include respond-above($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-above($bp-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.skillCard {
+  padding: 1.2rem;
+  @include pixel-panel(var(--border-subtle), var(--bg-surface));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skillTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  h3 {
+    font-size: 1.06rem;
+    font-weight: 600;
+  }
+}
+
+.skillCode {
+  @include pixel-label;
+  font-size: 0.62rem;
+  color: var(--accent-emerald);
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+}
+
+.skillSlot {
+  padding: 0.34rem 0.62rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: $radius-xs;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}

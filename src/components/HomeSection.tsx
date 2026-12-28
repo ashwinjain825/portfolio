@@ -16,7 +16,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import { personalInfo, skillGroups } from "@/data/personal";
+import { personalInfo } from "@/data/personal";
 import {
   fetchAllCodingProfiles,
   getInitialProfiles,
@@ -335,36 +335,6 @@ export default function HomeSection() {
                 <p className={styles.cpDetail}>{cp.detail}</p>
                 <span className={styles.cpSnapshot}>{cp.snapshotNote}</span>
               </a>
-            ))}
-          </div>
-        </div>
-
-        {/* TECHNICAL INVENTORY / SKILLS */}
-        <div className={styles.subBlock} data-reveal="">
-          <div className={styles.subHeader}>
-            <span className="section-kicker">INVENTORY_SLOTS // TECHNICAL STACK</span>
-            <h2 className={styles.subTitle}>Tools, Languages & Systems</h2>
-          </div>
-
-          <div className={styles.skillsGrid}>
-            {skillGroups.map((group) => (
-              <div
-                key={group.id}
-                data-interactive="card"
-                className={styles.skillCard}
-              >
-                <div className={styles.skillTop}>
-                  <span className={styles.skillCode}>{group.minecraftLabel}</span>
-                  <h3>{group.title}</h3>
-                </div>
-                <ul className={styles.skillList}>
-                  {group.items.map((item) => (
-                    <li key={item} className={styles.skillSlot}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             ))}
           </div>
         </div>

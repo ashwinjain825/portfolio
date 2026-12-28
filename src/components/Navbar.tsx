@@ -8,8 +8,8 @@ import styles from "./Navbar.module.scss";
 
 const NAV_ITEMS: { id: SectionId; label: string; coord: string }[] = [
   { id: "home", label: "Home", coord: "01" },
-  { id: "projects", label: "Projects", coord: "02" },
-  { id: "education", label: "Education", coord: "03" },
+  { id: "education", label: "Education", coord: "02" },
+  { id: "projects", label: "Projects", coord: "03" },
   { id: "experience", label: "Experience", coord: "04" },
   { id: "contact", label: "Contact", coord: "05" },
 ];

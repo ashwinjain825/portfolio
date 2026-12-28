@@ -16,6 +16,7 @@ import LoadingScreen from "./LoadingScreen";
 import MinecraftBackground from "./MinecraftBackground";
 import Navbar from "./Navbar";
 import ProjectsSection from "./ProjectsSection";
+import ToolsSection from "./ToolsSection";
 
 function PortfolioShell() {
   useScrollReveal();
@@ -32,8 +33,9 @@ function PortfolioShell() {
       <Navbar />
       <main id="main-content" style={{ position: "relative", zIndex: 10 }}>
         <HomeSection />
-        <ProjectsSection />
         <EducationSection />
+        <ToolsSection />
+        <ProjectsSection />
         <ExperienceSection />
         <ContactSection />
       </main>

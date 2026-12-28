@@ -54,8 +54,8 @@ const SFX_STORAGE_KEY = "aj_sfx_enabled";
 
 const SECTIONS: SectionId[] = [
   "home",
-  "projects",
   "education",
+  "projects",
   "experience",
   "contact",
 ];
