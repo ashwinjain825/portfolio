@@ -41,8 +41,8 @@ export const educationList: EducationEntry[] = [
     performanceValue: "8.14 / 10",
     xpPercent: 81.4,
     semesterResults: [
-      { semester: "Sem 1", sg: "7.5", cg: "7.5" },
-      { semester: "Sem 2", sg: "8.0", cg: "7.75" },
+      { semester: "Sem 1", sg: "7.50", cg: "7.50" },
+      { semester: "Sem 2", sg: "8.00", cg: "7.75" },
       { semester: "Sem 3", sg: "8.81", cg: "8.14" },
     ],
     highlights: [
