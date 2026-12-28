@@ -1,3 +1,9 @@
+export interface SemesterResult {
+  semester: string;
+  sg: string;
+  cg: string;
+}
+
 export interface EducationEntry {
   id: string;
   levelBadge: string;
@@ -10,6 +16,7 @@ export interface EducationEntry {
   performanceLabel: string;
   performanceValue: string;
   xpPercent: number;
+  semesterResults?: SemesterResult[];
   highlights: string[];
 }
 
@@ -30,9 +37,14 @@ export const educationList: EducationEntry[] = [
     specialization: "Artificial Intelligence and Data Science",
     duration: "Aug 2025 – May 2029 (Expected)",
     location: "Kurnool, Andhra Pradesh",
-    performanceLabel: "Current CGPA (Nov 2026)",
-    performanceValue: "7.75 / 10",
-    xpPercent: 78,
+    performanceLabel: "Current CGPA (Dec 2026)",
+    performanceValue: "8.14 / 10",
+    xpPercent: 81.4,
+    semesterResults: [
+      { semester: "Sem 1", sg: "7.5", cg: "7.5" },
+      { semester: "Sem 2", sg: "8.0", cg: "7.75" },
+      { semester: "Sem 3", sg: "8.81", cg: "8.14" },
+    ],
     highlights: [
       "Second-year undergraduate focusing on AI, mathematical computing, and full-stack engineering.",
       "Active organizer and technical mentor across GDG on Campus and DataWorks Club.",

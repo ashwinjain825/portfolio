@@ -100,6 +100,56 @@ export default function EducationSection() {
                 </div>
               </div>
 
+              {edu.semesterResults && edu.semesterResults.length > 0 && (
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-labelledby={`${edu.id}-results-caption`}
+                  className={styles.resultsWrapper}
+                >
+                  <table className={styles.resultsTable}>
+                    <caption
+                      id={`${edu.id}-results-caption`}
+                      className={styles.resultsCaption}
+                    >
+                      Semester Wise Result
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Semester</th>
+                        <th scope="col">SG (SGPA)</th>
+                        <th scope="col">CG (CGPA)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {edu.semesterResults.map((res, resIdx) => {
+                        const isLatest =
+                          resIdx === edu.semesterResults!.length - 1;
+                        return (
+                          <tr
+                            key={res.semester}
+                            className={isLatest ? styles.latestRow : undefined}
+                          >
+                            <th scope="row">{res.semester}</th>
+                            <td>{res.sg}</td>
+                            <td>
+                              <span className={styles.cgCell}>
+                                <span>{res.cg}</span>
+                                {isLatest && (
+                                  <span className={styles.latestBadge}>
+                                    LATEST
+                                  </span>
+                                )}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
               <ul className={styles.highlights}>
                 {edu.highlights.map((h) => (
                   <li key={h}>{h}</li>
